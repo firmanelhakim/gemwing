@@ -1,0 +1,30 @@
+# Dependencies and build output — both fully reproducible from package-lock.json.
+node_modules/
+dist/
+.vite/
+
+# Local secrets and machine-specific config. Listed defensively: none of these
+# exist today, and the point is that they can never be added by accident.
+.env
+.env.*
+deploy.env
+*.local
+*.pem
+*.key
+
+# Test and tooling artefacts.
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Editors.
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS.
+.DS_Store
+Thumbs.db
