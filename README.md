@@ -31,7 +31,8 @@ and why.
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # -> dist/
-npm test           # 132 tests
+npm run share      # regenerate the link-preview card, see share/README.md
+npm test           # 140 tests
 ```
 
 No engine, no asset pipeline, no accounts. TypeScript + Vite + Canvas 2D. Every visual is

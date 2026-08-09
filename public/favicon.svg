@@ -1,0 +1,26 @@
+<!--
+  Favicon: the ruby gem, drawn with the same geometry as drawGem() in
+  src/render/draw-gems.ts (diamond silhouette, upper-left facet highlight,
+  dark contact edge). Hand-kept in sync rather than generated, because the
+  whole point of an SVG favicon is that it ships as markup and needs no
+  build step.
+
+  Diamond points use r = 13 about centre (16, 16), with the horizontal axis
+  at 0.8r, matching the Ruby case in shapePath().
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#141033" />
+  <defs>
+    <clipPath id="gem">
+      <path d="M16 3 L26.4 16 L16 29 L5.6 16 Z" />
+    </clipPath>
+  </defs>
+  <path d="M16 3 L26.4 16 L16 29 L5.6 16 Z" fill="#ff4d6d" />
+  <path d="M3 3 L20.55 3 L3 20.55 Z" fill="#ff9fb2" clip-path="url(#gem)" />
+  <path
+    d="M16 3 L26.4 16 L16 29 L5.6 16 Z"
+    fill="none"
+    stroke="rgba(0,0,0,0.28)"
+    stroke-width="1.4"
+  />
+</svg>

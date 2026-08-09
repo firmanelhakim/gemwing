@@ -61,6 +61,12 @@ rm -rf "$STAGE" "$OLD"
 mkdir -p "$(dirname "$DEPLOY_DEST")"
 cp -r dist "$STAGE"
 
+# Normalise permissions. Anything that reached dist/ by way of public/ carries
+# whatever mode it had on disk, and a file saved by a browser is often mode 700.
+# The web server runs as another user, so such a file deploys successfully and
+# then serves 403, which looks like a missing file but isn't one.
+chmod -R a+rX "$STAGE"
+
 if [ -d "$DEPLOY_DEST" ]; then
   mv "$DEPLOY_DEST" "$OLD"
 fi
@@ -69,3 +75,12 @@ rm -rf "$OLD"
 
 echo "→ ${DEPLOY_URL}"
 curl -s -o /dev/null -w "   status %{http_code}\n" "$DEPLOY_URL"
+
+# Check the link-preview image separately. It is referenced only by an og:image
+# meta tag, so nothing on the site links to it and a broken one is invisible
+# until someone shares the game and gets a blank card back.
+og=$(curl -s "$DEPLOY_URL" | grep -o 'property="og:image" content="[^"]*"' | cut -d'"' -f4)
+if [ -n "$og" ]; then
+  echo "   og:image ${og}"
+  curl -s -o /dev/null -w "   status %{http_code}\n" "$og"
+fi
