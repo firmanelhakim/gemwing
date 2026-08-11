@@ -8,6 +8,8 @@ you fly.
 
 [Play it →](https://d.el.web.id/gemwing/). Works on phone and desktop, no install.
 
+![Gemwing](public/share.png)
+
 ---
 
 ## The idea
